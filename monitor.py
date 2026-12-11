@@ -52,5 +52,17 @@ websites = [
     "https://does-not-exist.invalid",
 ]
 
-for website in websites:
-    check_website(website)
+check_interval = 10
+
+try:
+    while True:
+        logging.info("Starting check cycle")
+
+        for website in websites:
+            check_website(website)
+
+        logging.info("Check cycle completed; sleeping for %s seconds", check_interval)
+        time.sleep(check_interval)
+
+except KeyboardInterrupt:
+    logging.info("Monitor stopped by user")

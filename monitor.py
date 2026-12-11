@@ -1,5 +1,6 @@
 import logging
 import time
+import os
 
 import requests
 
@@ -47,12 +48,18 @@ def check_website(url):
         )
 
 
-websites = [
+websites_value = os.getenv(
+    "WEBSITES",
     "https://example.com",
-    "https://does-not-exist.invalid",
+)
+
+websites = [
+    url.strip()
+    for url in websites_value.split(",")
+    if url.strip()
 ]
 
-check_interval = 10
+check_interval = int(os.getenv("CHECK_INTERVAL", "10"))
 
 try:
     while True:

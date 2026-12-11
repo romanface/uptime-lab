@@ -12,7 +12,7 @@ RUN python -m pip install --no-cache-dir -r requirements.txt
 RUN useradd --create-home --uid 10001 appuser \
     && chown appuser:appuser /app
 
-COPY --chown=appuser:appuser monitor.py .
+COPY --chown=appuser:appuser monitor.py api.py .
 
 USER appuser
 

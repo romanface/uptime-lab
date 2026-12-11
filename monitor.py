@@ -1,6 +1,17 @@
+import logging
 import time
 
 import requests
+
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+    handlers=[
+        logging.FileHandler("monitor.log", encoding="utf-8"),
+        logging.StreamHandler(),
+    ],
+)
 
 
 def check_website(url):
@@ -8,21 +19,32 @@ def check_website(url):
 
     try:
         response = requests.get(url, timeout=5)
-        response_time = time.perf_counter() - start_time
-        status = "UP" if response.ok else "DOWN"
+        response_ms = (time.perf_counter() - start_time) * 1000
 
-        print(f"URL: {url}")
-        print(f"Status: {status}")
-        print(f"Status code: {response.status_code}")
-        print(f"Response time: {response_time:.3f} seconds")
+        if response.ok:
+            logging.info(
+                "url=%s status=UP code=%s response_ms=%.0f",
+                url,
+                response.status_code,
+                response_ms,
+            )
+        else:
+            logging.warning(
+                "url=%s status=DOWN code=%s response_ms=%.0f",
+                url,
+                response.status_code,
+                response_ms,
+            )
 
     except requests.RequestException as error:
-        response_time = time.perf_counter() - start_time
+        response_ms = (time.perf_counter() - start_time) * 1000
 
-        print(f"URL: {url}")
-        print("Status: DOWN")
-        print(f"Error: {error}")
-        print(f"Failed after: {response_time:.3f} seconds")
+        logging.error(
+            "url=%s status=DOWN error=%s response_ms=%.0f",
+            url,
+            type(error).__name__,
+            response_ms,
+        )
 
 
 websites = [
@@ -32,4 +54,3 @@ websites = [
 
 for website in websites:
     check_website(website)
-    print()

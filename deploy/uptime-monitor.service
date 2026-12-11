@@ -1,0 +1,16 @@
+[Unit]
+Description=Uptime Lab website monitor
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=roman
+Group=roman
+WorkingDirectory=/home/roman/uptime-lab
+ExecStart=/home/roman/uptime-lab/.venv/bin/python /home/roman/uptime-lab/monitor.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
